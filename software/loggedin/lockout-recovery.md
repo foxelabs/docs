@@ -209,6 +209,50 @@ or a page explaining your one-device policy.
   instead.
 - Leave it empty to keep the message on the login screen.
 
+### Tell the new login
+
+**Setting key:** `displacing_notice` &middot; **Default:** on for new
+installs, off on sites updated from 3.4.1 or earlier
+
+The other side of the same login. The person who just signed in is told
+that their login signed out their other devices:
+
+> Your account reached its device limit, so your oldest session was
+> signed out.
+
+Under Logout All it reads "...so your other device was signed out", or
+"...so your 2 other devices were signed out" when there were more.
+
+It shows once, on the first page that device opens after the login:
+
+- **In wp-admin:** a notice at the top of the screen, which can be
+  dismissed.
+- **On a WooCommerce site:** a store notice, shown on the next shop,
+  cart, checkout or My Account page. WooCommerce has to have a session
+  for the visitor, which it starts on front-end pages.
+- **Anywhere else on the front end:** nothing by default. Membership
+  plugins and themes can show it their own way with the
+  [`loggedin_displacing_notice`](/loggedin/developer-docs#loggedin-displacing-notice)
+  action. If nothing shows it there, the notice waits for the first
+  wp-admin screen.
+
+Developers can change the text with the
+[`loggedin_displacing_message`](/loggedin/developer-docs#loggedin-displacing-message)
+filter.
+
+How it works: when a login ends other sessions, Loggedin sets a
+short-lived, signed cookie (`loggedin_displacing`, 10 minutes) on the device
+logging in. Nothing is stored in the database. The cookie is set as the
+login request finishes, so a login that redirects afterwards (the login
+screen, WooCommerce's My Account form, social login) gets the notice. A
+login answered in the same request, such as a pop-up login that returns
+JSON, doesn't. Like the message above, it needs the default session
+storage.
+
+Since 3.4.2, from a pull request by
+[navidabdi](https://github.com/navidabdi) and
+[sun](https://github.com/sun).
+
 ## Related
 
 - [Login Limits](/loggedin/general-settings) — the limit and the three

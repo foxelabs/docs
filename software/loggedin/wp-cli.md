@@ -211,6 +211,7 @@ $ wp loggedin settings list
 | unlock             | 1     |
 | exempt_admins      | 1     |
 | password_signout   | 1     |
+| displacing_notice  | 1     |
 | message            |       |
 | displaced_redirect |       |
 +--------------------+-------+
@@ -254,7 +255,8 @@ are `allow` (Logout All), `logout_oldest` (Logout Oldest) and `block`
 [Login Limits](/loggedin/general-settings#login-logic) for what each mode
 does.
 
-On/off settings (`unlock`, `exempt_admins`, `password_signout`) take
+On/off settings (`unlock`, `exempt_admins`, `password_signout`,
+`displacing_notice`) take
 `true`/`false`, `yes`/`no`, `on`/`off` or `1`/`0`:
 
 ```bash

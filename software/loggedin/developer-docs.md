@@ -102,6 +102,7 @@ array(
     'unlock'             => true,     // bool. Self-unlock by email. Since 3.4.0.
     'displaced_redirect' => '',       // string. URL for devices signed out by a newer login; '' = none. Since 3.4.0.
     'password_signout'   => true,     // bool. End other sessions on a password change. Since 3.4.0.
+    'displacing_notice'  => true,     // bool. Tell a login that it signed out other devices. Since 3.4.2.
 )
 ```
 
@@ -113,6 +114,7 @@ array(
 | `unlock` | [Lockout & recovery](/loggedin/lockout-recovery#let-blocked-users-sign-out-their-other-devices) | `true` for new installs; set to `false` on sites updated from before 3.4.0. |
 | `displaced_redirect` | [Lockout & recovery](/loggedin/lockout-recovery#send-them-to-this-page-instead) | Sanitised with `esc_url_raw()` (`http` and `https` only), then `wp_validate_redirect()`: an address on a host that isn't allowed for redirects is stored as `''`. |
 | `password_signout` | [Auto logout](/loggedin/user-sessions#sign-out-on-password-change) | `true` on new and updated sites. |
+| `displacing_notice` | [Lockout & recovery](/loggedin/lockout-recovery#tell-the-new-login) | `true` for new installs; set to `false` on sites updated from 3.4.1 or earlier. |
 
 Auto logout keeps its settings in two options of its own:
 
@@ -306,7 +308,9 @@ Fires when a new login is about to end the user's other sessions, under
 **Logout All** or **Logout Oldest**, while those sessions still exist.
 Covers logins that skip the login form too. Loggedin uses it to
 [tell those devices why](/loggedin/lockout-recovery#signed-out-by-a-newer-login)
-they were signed out.
+they were signed out, and to
+[tell the new login](/loggedin/lockout-recovery#tell-the-new-login) that
+it signed them out.
 
 ```php
 do_action( 'loggedin_sessions_displacing', int $user_id, string[] $verifiers );
@@ -331,6 +335,39 @@ backend it doesn't fire. After it, the sessions end and
 fires.
 
 Since 3.4.0.
+
+### `loggedin_displacing_notice`
+
+Fires on the first front-end page after a login that signed out the
+account's other sessions, under **Logout All** or **Logout Oldest**, so a
+membership plugin or theme can show the
+[notice to the new login](/loggedin/lockout-recovery#tell-the-new-login)
+its own way. Only while that setting is on, and only for the user who
+logged in on that device.
+
+```php
+do_action( 'loggedin_displacing_notice', string $message, WP_User $user, string $logic, int $count );
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$message` | string | Notice text, after [`loggedin_displacing_message`](#loggedin-displacing-message). Plain text: escape it when you print it. |
+| `$user` | `WP_User` | User who logged in. |
+| `$logic` | string | `allow` (Logout All) or `logout_oldest`. |
+| `$count` | int | Sessions the login ended. |
+
+```php
+add_action( 'loggedin_displacing_notice', function ( $message ) {
+    my_theme_flash_message( esc_html( $message ) );
+} );
+```
+
+Once any callback is hooked here, Loggedin treats the notice as shown and
+clears it, so it isn't repeated in wp-admin. On WooCommerce sites with a
+session, Loggedin also adds it as a store notice. In wp-admin the notice
+is shown as an admin notice and this action doesn't fire.
+
+Since 3.4.2.
 
 ### `loggedin_destroy_session`
 
@@ -636,7 +673,8 @@ add_filter( 'loggedin_settings_defaults', function ( $defaults ) {
 ```
 
 Built-in keys (`maximum`, `logic`, `unlock`, `exempt_admins`,
-`password_signout`, `message`, `displaced_redirect`) can't be replaced:
+`password_signout`, `displacing_notice`, `message`, `displaced_redirect`)
+can't be replaced:
 an entry for one of them is ignored, and they keep their own sanitising.
 
 The schema is read when the option is registered on `init`. Add this
@@ -929,6 +967,33 @@ add_filter( 'loggedin_displaced_message', function ( $text ) {
 ```
 
 Since 3.4.0.
+
+### `loggedin_displacing_message`
+
+Filters the notice shown to someone whose login
+[signed out the account's other devices](/loggedin/lockout-recovery#tell-the-new-login)
+under Logout Oldest or Logout All.
+
+```php
+apply_filters( 'loggedin_displacing_message', string $text, WP_User $user, string $logic, int $count );
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$text` | string | Notice text. Default under Logout Oldest: "Your account reached its device limit, so your oldest session was signed out." Under Logout All: "...so your other device was signed out", or "...so your 2 other devices were signed out". |
+| `$user` | `WP_User` | User who logged in. |
+| `$logic` | string | `allow` (Logout All) or `logout_oldest`. |
+| `$count` | int | Sessions the login ended. |
+
+The text is escaped before output, so return plain text, not HTML.
+
+```php
+add_filter( 'loggedin_displacing_message', function ( $text, $user, $logic ) {
+    return __( 'You can use one device at a time, so your other device was signed out.', 'my-plugin' );
+}, 10, 3 );
+```
+
+Since 3.4.2.
 
 ### `loggedin_unlock_email`
 
@@ -1465,6 +1530,7 @@ Response:
   "unlock": true,
   "exempt_admins": true,
   "password_signout": true,
+  "displacing_notice": true,
   "message": "",
   "displaced_redirect": ""
 }
@@ -1488,7 +1554,7 @@ Response: the full settings array after the update.
 | --- | --- | --- |
 | `maximum` | integer | Minimum `1`. A lower value is rejected with `400` (`rest_invalid_param`). |
 | `logic` | string | Enum: `allow`, `logout_oldest`, `block`, or a mode added through [`loggedin_logics`](#loggedin-logics). Any other value is rejected with `400`. |
-| `unlock`, `exempt_admins`, `password_signout` | boolean | A value that isn't a boolean is rejected with `400`. |
+| `unlock`, `exempt_admins`, `password_signout`, `displacing_notice` | boolean | A value that isn't a boolean is rejected with `400`. |
 | `message` | string | Sanitised as described under [Settings storage](#settings-storage). |
 | `displaced_redirect` | string | Sanitised as described under [Settings storage](#settings-storage). |
 

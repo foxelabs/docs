@@ -9,6 +9,13 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
+## 3.4.2
+
+### Added
+
+* [Tell the new login](/loggedin/lockout-recovery#tell-the-new-login): under Logout Oldest or Logout All, the person who just signed in is told that their login signed out their other devices, in wp-admin or as a WooCommerce store notice. On for new installs; sites updating from 3.4.1 or earlier turn it on under Lockout & recovery. Thanks to [navidabdi](https://github.com/navidabdi) and [sun](https://github.com/sun) for the original pull request ([#21](https://github.com/joel-james/loggedin/pull/21)).
+* Action [`loggedin_displacing_notice`](/loggedin/developer-docs#loggedin-displacing-notice) and filter [`loggedin_displacing_message`](/loggedin/developer-docs#loggedin-displacing-message).
+
 ## 3.4.1
 
 ### Fixed
