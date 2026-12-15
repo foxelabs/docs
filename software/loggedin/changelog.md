@@ -14,6 +14,7 @@ history lives here.
 ### Added
 
 * The [Add-ons page](/loggedin/addons/#the-add-ons-page) lists [Login History](/loggedin/addons/login-history), the free add-on on WordPress.org, with buttons to install, activate or open it.
+* New filter [`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit) changes how many sessions a user may have, before [`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit) runs. Add-ons that set a limit for some users have documented priorities on it.
 * Rows from [`loggedin_addons_catalog`](/loggedin/developer-docs#loggedin-addons-catalog) carry `source`, and the free WordPress.org add-ons add `is_installed`, `action`, `action_url` and `page`.
 
 ## 3.4.2

@@ -73,7 +73,10 @@ The verdict on whether the user is "at the cap" passes through the
 [`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit)
 filter, which is what the [Limit Per User](/loggedin/addons/limit-per-user)
 and [Limit Per Role](/loggedin/addons/limit-per-role) add-ons hook into to
-override the global cap on a per-user or per-role basis.
+override the global cap on a per-user or per-role basis. Since 3.5.0 the
+number itself passes through
+[`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit)
+first, so code can change a user's limit without redoing the comparison.
 
 A separate filter, [`loggedin_bypass`](/loggedin/developer-docs#loggedin-bypass),
 lets you exempt specific users or roles from the check entirely.

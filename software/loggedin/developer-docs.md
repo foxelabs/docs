@@ -858,6 +858,47 @@ Freemius ID, so the license routes never match them. They also carry:
 | `action_url` | Where `install`, `activate` and `get` lead: WordPress's install or activate link with a nonce, or the add-on's page on foxelabs.com. |
 | `page` | The add-on's page on the Loggedin screen, for `open`. |
 
+### `loggedin_session_limit`
+
+Since 3.5.0. Filters how many sessions a user may have at once. It runs
+each time Loggedin checks a user against the limit, just before
+[`loggedin_reached_limit`](#loggedin-reached-limit), which still has the
+last word.
+
+```php
+apply_filters( 'loggedin_session_limit', int $limit, int $user_id );
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `$limit` | int | Sessions the user may have. Defaults to the global limit under **Login limits**. |
+| `$user_id` | int | User id being checked. |
+
+A value below `1` is treated as `1`. To let a user sign in on any number
+of devices, use [`loggedin_bypass`](#loggedin-bypass) instead.
+
+```php
+// Shop managers get 10 concurrent sessions.
+add_filter( 'loggedin_session_limit', function ( $limit, $user_id ) {
+    return user_can( $user_id, 'manage_woocommerce' ) ? 10 : $limit;
+}, 10, 2 );
+```
+
+Use this filter to change the number, and leave the comparison to
+Loggedin. Add-ons that set a limit for some users use these priorities,
+from least to most specific, so the more specific one wins:
+
+| Source | Priority |
+| --- | --- |
+| Limit Per Role | `10` |
+| Membership Limits | `20` |
+| Limit Per User | `30` |
+
+::: tip Bypassed users skip this filter
+If [`loggedin_bypass`](#loggedin-bypass) returns true for the user, the
+limit check short-circuits and neither filter runs.
+:::
+
 ### `loggedin_reached_limit`
 
 The core override hook for the concurrent-session check. Runs whenever
@@ -894,6 +935,10 @@ This is the same filter the
 [Limit Per User](/loggedin/addons/limit-per-user) (priority `11`) add-ons
 use. If you write your own hook and want to override either, register at
 a higher priority.
+
+Since 3.5.0, to change how many sessions a user may have, use
+[`loggedin_session_limit`](#loggedin-session-limit) instead. Keep this
+filter for a yes or no that a number can't express.
 
 ::: tip Bypassed users skip this filter
 If [`loggedin_bypass`](#loggedin-bypass) returns true for the user, the
@@ -1813,9 +1858,19 @@ working.
 ### Overriding the limit per capability
 
 ```php
+// Shop managers get 10 concurrent sessions (Loggedin 3.5.0 and later).
+add_filter( 'loggedin_session_limit', function ( $limit, $user_id ) {
+    return user_can( $user_id, 'manage_woocommerce' ) ? 10 : $limit;
+}, 10, 2 );
+```
+
+On Loggedin before 3.5.0, use
+[`loggedin_reached_limit`](#loggedin-reached-limit) and compare the count
+yourself:
+
+```php
 add_filter( 'loggedin_reached_limit', function ( $reached, $user_id, $count ) {
     if ( user_can( $user_id, 'manage_woocommerce' ) ) {
-        // Shop managers get 10 concurrent sessions.
         return $count >= 10;
     }
 
