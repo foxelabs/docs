@@ -23,7 +23,7 @@ you to update it. With Loggedin older than 3.4.0, 2.2.0 keeps its old
 **Limit Per Role** panel on the **Settings** tab, so you can update the
 add-on and Loggedin in either order. 2.2.0 needs WordPress 6.1 or later:
 WordPress 6.0 can't save the per-role limits, so sites on it stay on
-2.1.0. This page describes 2.2.0.
+2.1.0. This page describes 2.3.0, which works the same way on screen.
 :::
 
 [[toc]]
