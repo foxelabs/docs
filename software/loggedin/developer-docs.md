@@ -519,6 +519,11 @@ is kept. Otherwise every session is destroyed.
 [`loggedin_destroy_all_sessions`](#loggedin-destroy-all-sessions) fires
 just before this action.
 
+Since 3.5.0, neither action fires when there was no other session to
+end: a new user, a user with no live sessions, or one changing their
+password from the only device they are signed in on. Before 3.5.0 both
+fired on every password change, including when a user was created.
+
 Since 3.4.0.
 
 ### `loggedin_users_list_sign_out`

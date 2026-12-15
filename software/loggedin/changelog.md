@@ -17,6 +17,10 @@ history lives here.
 * New filter [`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit) changes how many sessions a user may have, before [`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit) runs. Add-ons that set a limit for some users have documented priorities on it.
 * Rows from [`loggedin_addons_catalog`](/loggedin/developer-docs#loggedin-addons-catalog) carry `source`, and the free WordPress.org add-ons add `is_installed`, `action`, `action_url` and `page`.
 
+### Fixed
+
+* [Sign out on password change](/loggedin/user-sessions#sign-out-on-password-change) no longer fires [`loggedin_password_signout`](/loggedin/developer-docs#loggedin-password-signout) and [`loggedin_destroy_all_sessions`](/loggedin/developer-docs#loggedin-destroy-all-sessions) when there was no other session to end, such as when a user is created.
+
 ## 3.4.2
 
 ### Added
