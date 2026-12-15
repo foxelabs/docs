@@ -1,5 +1,5 @@
 ---
-description: "Optional Loggedin add-ons for active session management, real-time logout and per-user or per-role session limits."
+description: "Optional Loggedin add-ons for active session management, login history, real-time logout and per-user or per-role session limits."
 title: Add-ons
 ---
 
@@ -34,6 +34,7 @@ released.
 | Add-on | What it does | Where it lives |
 | --- | --- | --- |
 | **[Active Sessions](/loggedin/addons/active-sessions)** | List every user with a live session, drill into per-device detail, and sign out single sessions or every session for a user. | **Manage › Active sessions** page |
+| **[Login History](/loggedin/addons/login-history)** | Free. A log of every sign-in, sign-out and forced logout, with the device, IP address and why each session ended. Search, filters and CSV export. | **Manage › Login history** page, **Settings › History**, and a section on user profiles |
 | **[Real-time Logout](/loggedin/addons/realtime-logout)** | Checks the server at a set interval (every 60 seconds by default) so a tab whose session has ended reloads to wp-login. | **Real-time logout** card on **Login limits** |
 | **[Limit Per User](/loggedin/addons/limit-per-user)** | Override the global session cap for a single user account from the user's profile page. | **Login limit** section on the profile screen |
 | **[Limit Per Role](/loggedin/addons/limit-per-role)** | Override the global session cap per WordPress role (admin/editor/subscriber/custom). | **Limits per role** card on **Login limits** |
@@ -53,6 +54,11 @@ users who can update plugins.
 :::
 
 ## Installing an add-on
+
+Free add-ons, such as Login History, are on WordPress.org. Go to
+**Plugins → Add New**, search for the add-on's name, then click
+**Install Now** and **Activate**. They need no license and update like
+any other plugin from WordPress.org.
 
 Premium add-ons require a license. Our add-ons are sold through
 [Freemius](https://freemius.com/), our reseller, so your purchase, download
@@ -163,7 +169,8 @@ Deactivating an add-on stops its behaviour and removes its card or page
 from the Loggedin screen (or, for Limit Per User, its profile field); the
 core plugin keeps working. Limit Per Role, Limit Per User and Real-time
 Logout each register an uninstall hook, so deleting one cleans up its
-stored option (or user meta) and leaves nothing behind. Active Sessions
+stored option (or user meta) and leaves nothing behind. Deleting Login
+History drops its log table and its settings. Active Sessions
 stores nothing on the server; only its table view stays in your browser's
 `localStorage`.
 

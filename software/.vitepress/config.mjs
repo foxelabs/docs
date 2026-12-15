@@ -128,6 +128,7 @@ export default defineConfig({
               { text: 'Overview', link: '/' },
               { text: 'Active Sessions', link: '/active-sessions' },
               { text: 'Real-time Logout', link: '/realtime-logout' },
+              { text: 'Login History', link: '/login-history' },
               { text: 'Limit Per User', link: '/limit-per-user' },
               { text: 'Limit Per Role', link: '/limit-per-role' },
             ],

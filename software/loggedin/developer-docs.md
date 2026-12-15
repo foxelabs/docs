@@ -16,6 +16,10 @@ schema.
 All PHP examples can be dropped into your theme's `functions.php` or a
 small companion plugin.
 
+Add-ons document their own hooks and REST routes on their pages: see
+[Active Sessions](/loggedin/addons/active-sessions#hooks) and
+[Login History](/loggedin/addons/login-history#for-developers).
+
 [[toc]]
 
 ## Architecture overview
