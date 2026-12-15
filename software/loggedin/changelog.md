@@ -9,6 +9,14 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
+## 3.4.4
+
+### Fixed
+
+* A [`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit) callback that returns nothing, or anything else that isn't a number, no longer limits every user to one session. The value is ignored and the limit before it applies.
+* The [Add-ons page](/loggedin/addons/#the-add-ons-page) says when the paid add-ons couldn't be loaded, instead of showing only Login History. The add-on list routes return [`premium_loaded`](/loggedin/developer-docs#get-loggedin-v1-addons).
+* The license routes find an add-on row added through [`loggedin_addons_catalog`](/loggedin/developer-docs#loggedin-addons-catalog) with its id as a string again.
+
 ## 3.4.3
 
 ### Added
