@@ -32,7 +32,9 @@ released.
 Since Loggedin 3.4.3 the page also lists the free add-ons on
 WordPress.org, such as Login History. Loggedin lists those itself, with
 no remote call, so they show even when the licensing backend can't be
-reached. Their card shows one of these:
+reached. Since 3.4.4 a notice above the cards then says the paid add-ons
+couldn't be loaded; use **Refresh list** to try again. Their card shows
+one of these:
 
 | State | Button | Meaning |
 | --- | --- | --- |

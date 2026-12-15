@@ -255,9 +255,10 @@ this in one place, so the action fires for all of them:
    Also fires [`loggedin_unlocked`](#loggedin-unlocked).
 
 On paths 5 to 7 this action fires first, then the more specific one.
-When users sign themselves out, from the Users screen or by changing
-their own password, the session they are using is kept and the action
-still fires.
+When users sign themselves out from the Users screen, the session they
+are using is kept and the action still fires. A password change keeps
+the session it was made from too, but since 3.4.3 the action fires only
+when at least one other session ended.
 
 A site-wide logout fires
 [`loggedin_logout_all_users`](#loggedin-logout-all-users) instead: no
@@ -278,7 +279,8 @@ add_action( 'loggedin_destroy_all_sessions', function ( $user_id ) {
 ```
 
 Since 2.0.0. Since 3.4.0 also fires for the Users screen, password
-changes and the unlock email.
+changes and the unlock email. Since 3.4.3 a password change that ends no
+session doesn't fire it.
 
 ### `loggedin_destroy_oldest_session`
 
@@ -879,15 +881,24 @@ apply_filters( 'loggedin_session_limit', int $limit, int $user_id );
 | `$limit` | int | Sessions the user may have. Defaults to the global limit under **Login limits**. |
 | `$user_id` | int | User id being checked. |
 
-A value below `1` is treated as `1`. To let a user sign in on any number
-of devices, use [`loggedin_bypass`](#loggedin-bypass) instead.
+A value below `1` is treated as `1`. Since 3.4.4 a value that isn't a
+number, such as `null` from a callback that forgot to return, is ignored
+and the limit before it applies; before 3.4.4 it limited every user to
+one session. To let a user sign in on any number of devices, use
+[`loggedin_bypass`](#loggedin-bypass) instead.
 
 ```php
 // Shop managers get 10 concurrent sessions.
 add_filter( 'loggedin_session_limit', function ( $limit, $user_id ) {
     return user_can( $user_id, 'manage_woocommerce' ) ? 10 : $limit;
-}, 10, 2 );
+}, 15, 2 );
 ```
+
+The example uses priority `15`, after Limit Per Role and before
+Membership Limits and Limit Per User, so their limits still win. Avoid
+the add-ons' own priorities: callbacks at the same priority run in the
+order they were added, so the result would depend on load order. Use
+`35` to override every add-on.
 
 Use this filter to change the number, and leave the comparison to
 Loggedin. Add-ons that set a limit for some users use these priorities,
@@ -1727,14 +1738,19 @@ Response shape:
       "license_key": "",
       "...": "additional fields"
     }
-  ]
+  ],
+  "premium_loaded": true
 }
 ```
+
+`premium_loaded` (since 3.4.4) is `false` when the paid add-ons couldn't
+be fetched from Freemius and nothing was cached. The free WordPress.org
+add-ons are in `items` either way.
 
 #### `POST /loggedin/v1/addons/refresh`
 
 Force-refreshes the catalogue from the Freemius backend, bypassing the
-SDK's cache.
+SDK's cache. Returns the same shape as `GET /loggedin/v1/addons`.
 
 #### `POST /loggedin/v1/addons/{id}/license`
 
@@ -1864,9 +1880,10 @@ working.
 
 ```php
 // Shop managers get 10 concurrent sessions (Loggedin 3.4.3 and later).
+// Priority 15: after Limit Per Role, before the other limit add-ons.
 add_filter( 'loggedin_session_limit', function ( $limit, $user_id ) {
     return user_can( $user_id, 'manage_woocommerce' ) ? 10 : $limit;
-}, 10, 2 );
+}, 15, 2 );
 ```
 
 On Loggedin before 3.4.3, use
