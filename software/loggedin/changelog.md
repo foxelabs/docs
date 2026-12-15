@@ -9,6 +9,13 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
+## 3.5.0
+
+### Added
+
+* The [Add-ons page](/loggedin/addons/#the-add-ons-page) lists [Login History](/loggedin/addons/login-history), the free add-on on WordPress.org, with buttons to install, activate or open it.
+* Rows from [`loggedin_addons_catalog`](/loggedin/developer-docs#loggedin-addons-catalog) carry `source`, and the free WordPress.org add-ons add `is_installed`, `action`, `action_url` and `page`.
+
 ## 3.4.2
 
 ### Added

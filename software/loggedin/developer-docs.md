@@ -844,7 +844,19 @@ apply_filters( 'loggedin_addons_catalog', array $items, array $raw );
 
 Each shaped row carries: `id`, `title`, `icon`, `link`, `description`,
 `homepage`, `is_premium`, `is_active`, `is_license_active`, `license_key`,
-`banner`, `banner_large`.
+`banner`, `banner_large` and, since 3.5.0, `source` (`freemius` or
+`wordpress.org`).
+
+Since 3.5.0 the rows end with the free add-ons on WordPress.org, which
+Freemius doesn't list. Their `id` is a slug (`login-history`), not a
+Freemius ID, so the license routes never match them. They also carry:
+
+| Key | Description |
+| --- | --- |
+| `is_installed` | Whether the add-on's files are on this site. |
+| `action` | What the card offers the current user: `install`, `activate`, `open`, `get`, or empty. |
+| `action_url` | Where `install`, `activate` and `get` lead: WordPress's install or activate link with a nonce, or the add-on's page on foxelabs.com. |
+| `page` | The add-on's page on the Loggedin screen, for `open`. |
 
 ### `loggedin_reached_limit`
 

@@ -24,10 +24,25 @@ active: each add-on declares `Requires Plugins: loggedin`, and WordPress
 refuses to activate them otherwise. The current add-ons need Loggedin
 3.0.0 or later; on an older version they activate but do nothing.
 
-The list is fetched from the licensing backend and cached for roughly a
-day. **Refresh list**, at the top of the page, fetches it again at once.
+Premium add-ons come from the licensing backend, and the list is cached
+for roughly a day. **Refresh list**, at the top of the page, fetches it again at once.
 That's useful right after a purchase or when a new add-on has just been
 released.
+
+Since Loggedin 3.5.0 the page also lists the free add-ons on
+WordPress.org, such as Login History. Loggedin lists those itself, with
+no remote call, so they show even when the licensing backend can't be
+reached. Their card shows one of these:
+
+| State | Button | Meaning |
+| --- | --- | --- |
+| **Free · not installed** | **Install** | Installs the add-on from WordPress.org. WordPress then offers **Activate Plugin**. |
+| **Installed · not active** | **Activate** | Activates the add-on. |
+| **Active** | **Open** | Opens the add-on's page on the Loggedin screen. |
+
+Users who can't install plugins (on multisite, anyone but a super admin)
+get a **Get add-on** link to the add-on's page instead. Users who can't
+activate plugins see no button on an installed add-on.
 
 ## Available add-ons
 
