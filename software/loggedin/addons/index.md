@@ -179,7 +179,11 @@ Older versions override the verdict on
 | Limit Per User | `30` | `11` |
 
 Per-user > membership > per-role > global. A user with a per-user override
-always uses that cap regardless of any role or membership limit.
+always uses that cap regardless of any role or membership limit. Users
+the limit doesn't apply to at all are the exception: administrators while
+[Don't limit administrators](/loggedin/lockout-recovery#administrators) is
+on, and anyone exempted with
+[`loggedin_bypass`](/loggedin/developer-docs#loggedin-bypass).
 
 ## Uninstalling
 

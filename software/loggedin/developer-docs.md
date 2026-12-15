@@ -938,8 +938,10 @@ add_filter( 'loggedin_reached_limit', function ( $reached, $user_id, $count ) {
 This is the filter the
 [Limit Per Role](/loggedin/addons/limit-per-role) (priority `10`) and
 [Limit Per User](/loggedin/addons/limit-per-user) (priority `11`) add-ons
-use before 2.3.0, and with Loggedin older than 3.4.3. Limit Per User 2.3.0
-keeps its priority `11` hook here on every version. If you write your own
+use before 2.3.0, and with Loggedin older than 3.4.3. On Loggedin 3.4.3
+and later, Limit Per User 2.3.0 keeps its priority `11` hook here only to
+win over Limit Per Role 2.2.0 or older; otherwise it passes the verdict
+through. If you write your own
 hook and want to override either, register at a higher priority.
 
 Since 3.4.3, to change how many sessions a user may have, use
