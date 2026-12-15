@@ -29,7 +29,7 @@ for roughly a day. **Refresh list**, at the top of the page, fetches it again at
 That's useful right after a purchase or when a new add-on has just been
 released.
 
-Since Loggedin 3.5.0 the page also lists the free add-ons on
+Since Loggedin 3.4.3 the page also lists the free add-ons on
 WordPress.org, such as Login History. Loggedin lists those itself, with
 no remote call, so they show even when the licensing backend can't be
 reached. Their card shows one of these:

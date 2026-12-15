@@ -519,9 +519,9 @@ is kept. Otherwise every session is destroyed.
 [`loggedin_destroy_all_sessions`](#loggedin-destroy-all-sessions) fires
 just before this action.
 
-Since 3.5.0, neither action fires when there was no other session to
+Since 3.4.3, neither action fires when there was no other session to
 end: a new user, a user with no live sessions, or one changing their
-password from the only device they are signed in on. Before 3.5.0 both
+password from the only device they are signed in on. Before 3.4.3 both
 fired on every password change, including when a user was created.
 
 Since 3.4.0.
@@ -849,10 +849,10 @@ apply_filters( 'loggedin_addons_catalog', array $items, array $raw );
 
 Each shaped row carries: `id`, `title`, `icon`, `link`, `description`,
 `homepage`, `is_premium`, `is_active`, `is_license_active`, `license_key`,
-`banner`, `banner_large` and, since 3.5.0, `source` (`freemius` or
+`banner`, `banner_large` and, since 3.4.3, `source` (`freemius` or
 `wordpress.org`).
 
-Since 3.5.0 the rows end with the free add-ons on WordPress.org, which
+Since 3.4.3 the rows end with the free add-ons on WordPress.org, which
 Freemius doesn't list. Their `id` is a slug (`login-history`), not a
 Freemius ID, so the license routes never match them. They also carry:
 
@@ -865,7 +865,7 @@ Freemius ID, so the license routes never match them. They also carry:
 
 ### `loggedin_session_limit`
 
-Since 3.5.0. Filters how many sessions a user may have at once. It runs
+Since 3.4.3. Filters how many sessions a user may have at once. It runs
 each time Loggedin checks a user against the limit, just before
 [`loggedin_reached_limit`](#loggedin-reached-limit), which still has the
 last word.
@@ -941,7 +941,7 @@ This is the same filter the
 use. If you write your own hook and want to override either, register at
 a higher priority.
 
-Since 3.5.0, to change how many sessions a user may have, use
+Since 3.4.3, to change how many sessions a user may have, use
 [`loggedin_session_limit`](#loggedin-session-limit) instead. Keep this
 filter for a yes or no that a number can't express.
 
@@ -1863,13 +1863,13 @@ working.
 ### Overriding the limit per capability
 
 ```php
-// Shop managers get 10 concurrent sessions (Loggedin 3.5.0 and later).
+// Shop managers get 10 concurrent sessions (Loggedin 3.4.3 and later).
 add_filter( 'loggedin_session_limit', function ( $limit, $user_id ) {
     return user_can( $user_id, 'manage_woocommerce' ) ? 10 : $limit;
 }, 10, 2 );
 ```
 
-On Loggedin before 3.5.0, use
+On Loggedin before 3.4.3, use
 [`loggedin_reached_limit`](#loggedin-reached-limit) and compare the count
 yourself:
 

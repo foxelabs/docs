@@ -9,7 +9,7 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
-## 3.5.0
+## 3.4.3
 
 ### Added
 
