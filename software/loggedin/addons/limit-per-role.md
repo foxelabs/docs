@@ -110,26 +110,31 @@ Since 2.2.0.
 
 ## How the cap is enforced
 
-The add-on hooks the parent plugin's
+Since 2.3.0, with Loggedin 3.4.3 or later, the add-on hooks
+[`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit)
+at priority `10`. When the user holds at least one role with a configured
+limit, it replaces the global limit with the role limit, and Loggedin
+compares the user's sessions with it.
+
+With older Loggedin versions, it hooks
 [`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit)
-filter at priority `10`. It overrides the global verdict whenever the user
-holds at least one role with a configured limit.
+at priority `10` instead and overrides the global verdict.
 
 The selected [login logic](/loggedin/general-settings#login-logic) still
 applies — only the numeric cap changes.
 
 ## Priority over other add-ons
 
-If you run both this add-on and **Limit Per User**, per-user overrides
-win:
+The most specific limit wins. A role limit is the least specific, so it
+runs first and the others can replace it:
 
-| Source | Priority on `loggedin_reached_limit` |
-| --- | --- |
-| Limit Per Role | `10` |
-| Limit Per User | `11` |
+| Source | Loggedin 3.4.3 and later: `loggedin_session_limit` | Older Loggedin: `loggedin_reached_limit` |
+| --- | --- | --- |
+| Limit Per Role | `10` | `10` |
+| Membership Limits | `20` | — |
+| Limit Per User | `30` | `11` |
 
-Per-user > per-role > global. The per-user filter runs later and can
-override whatever this add-on decided.
+Per-user > membership > per-role > global.
 
 ## Saving
 

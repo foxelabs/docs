@@ -165,18 +165,21 @@ slot immediately.
 
 ## Priority order for limit overrides
 
-When more than one Loggedin limit add-on is active they hook the same
-filter
-([`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit))
-at different priorities:
+When more than one Loggedin limit add-on is active, the most specific
+limit wins. Since Limit Per Role and Limit Per User 2.3.0, with Loggedin
+3.4.3 or later, each sets the user's limit on
+[`loggedin_session_limit`](/loggedin/developer-docs#loggedin-session-limit).
+Older versions override the verdict on
+[`loggedin_reached_limit`](/loggedin/developer-docs#loggedin-reached-limit):
 
-| Source | Priority |
-| --- | --- |
-| Limit Per Role | `10` |
-| Limit Per User | `11` |
+| Source | Loggedin 3.4.3 and later: `loggedin_session_limit` | Older Loggedin: `loggedin_reached_limit` |
+| --- | --- | --- |
+| Limit Per Role | `10` | `10` |
+| Membership Limits | `20` | — |
+| Limit Per User | `30` | `11` |
 
-Per-user > per-role > global. A user with a per-user override always uses
-that cap regardless of any role-level limit configured for them.
+Per-user > membership > per-role > global. A user with a per-user override
+always uses that cap regardless of any role or membership limit.
 
 ## Uninstalling
 
