@@ -13,9 +13,9 @@ history lives here.
 
 ### New
 
+* A notice on Loggedin's screen announces Login History, the free add-on. Dismiss it, and it stays hidden for you.
 * **Add-ons** in the sidebar, and the newest add-on's card, say **New**. The sidebar badge shows to users who can install plugins. See [The Add-ons page](/loggedin/addons/#the-add-ons-page).
 * Each add-on card says **Premium** or **Free**, in purple or green.
-* A notice on Loggedin's screen announces Login History, the free add-on. Dismiss it, and it stays hidden for you.
 * A line on the [Sessions page](/loggedin/force-logout#seeing-who-is-signed-in) points to the free Login History add-on until it's installed.
 
 ### Fixed
