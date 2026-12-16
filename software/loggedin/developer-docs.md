@@ -174,7 +174,6 @@ helps; don't write it.
 | `loggedin_auto_logout_activity` | User meta | `{ verifier: unix_time }`: each device's last activity, for [auto logout](/loggedin/auto-logout). Since 3.4.0. |
 | `loggedin_auto_logout_changed` | Option (autoloaded) | Unix time an idle timeout last changed. A device with no activity yet counts from this or its login, whichever is later. Since 3.4.0. |
 | `loggedin_displaced` | User meta | `{ verifier: unix_time }`: sessions ended by a newer login, so that device can be told why. At most 20, kept for 14 days. Since 3.4.0. |
-| `loggedin_addons_seen` | User meta | Id of the newest add-on the user has seen on the Add-ons page. Clears the page's **New** badge. Since 3.4.5. |
 
 ## Actions
 
@@ -765,8 +764,8 @@ registered add-ons),
 `schema` (the resolved [`loggedin_settings_schema`](#loggedin-settings-schema)) and
 `notices`. Since 3.4.5 `activeAddons` also holds the WordPress.org
 add-ons whose files are on the site, active or not, and `newAddon` is the
-name of the newest add-on while the current user hasn't opened the
-Add-ons page since it came out, or `''`.
+name of the newest add-on when the current user can install plugins, or
+`''`. It puts **New** on the Add-ons sidebar item.
 
 `notices` is a list the app draws with the kit's Notice above every page, so
 a message about Loggedin sits inside its screen rather than above it with
@@ -1760,6 +1759,9 @@ Response shape:
 }
 ```
 
+Since 3.4.5 each row also has `is_new`: `true` for the newest add-on,
+whose card says **New**.
+
 `premium_loaded` (since 3.4.4) is `false` when the paid add-ons couldn't
 be fetched from Freemius and nothing was cached. The free WordPress.org
 add-ons are in `items` either way.
@@ -1768,12 +1770,6 @@ add-ons are in `items` either way.
 
 Force-refreshes the catalogue from the Freemius backend, bypassing the
 SDK's cache. Returns the same shape as `GET /loggedin/v1/addons`.
-
-#### `POST /loggedin/v1/addons/seen`
-
-Since 3.4.5. Records that the current user opened the Add-ons page, which
-clears the page's **New** badge for them until a release brings another
-add-on. Returns `{ "seen": true }`.
 
 #### `POST /loggedin/v1/addons/{id}/license`
 

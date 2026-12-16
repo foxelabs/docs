@@ -13,12 +13,13 @@ history lives here.
 
 ### New
 
-* **Add-ons** in the sidebar shows **New** when an update brings a new add-on, until you open the page. Shown once per user, to users who can install plugins. See [The Add-ons page](/loggedin/addons/#the-add-ons-page).
+* **Add-ons** in the sidebar, and the newest add-on's card, say **New**. The sidebar badge shows to users who can install plugins. See [The Add-ons page](/loggedin/addons/#the-add-ons-page).
+* Each add-on card says **Premium** or **Free**, in purple or green.
 * A line on the [Sessions page](/loggedin/force-logout#seeing-who-is-signed-in) points to the free Login History add-on until it's installed.
 
 ### Developers
 
-* New route [`POST /loggedin/v1/addons/seen`](/loggedin/developer-docs#post-loggedin-v1-addons-seen), JS filter [`loggedin.sessions.login_history.cross_sell`](/loggedin/developer-docs#loggedin-sessions-login-history-cross-sell), and `newAddon` in [`loggedin_admin_script_vars`](/loggedin/developer-docs#loggedin-admin-script-vars). `activeAddons` now also lists installed WordPress.org add-ons.
+* The [add-on list routes](/loggedin/developer-docs#get-loggedin-v1-addons) return `is_new` on each row. New JS filter [`loggedin.sessions.login_history.cross_sell`](/loggedin/developer-docs#loggedin-sessions-login-history-cross-sell), and `newAddon` in [`loggedin_admin_script_vars`](/loggedin/developer-docs#loggedin-admin-script-vars). `activeAddons` now also lists installed WordPress.org add-ons.
 
 ## 3.4.4
 
