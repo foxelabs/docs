@@ -33,8 +33,10 @@ Since Loggedin 3.4.5, each card says **Premium** (purple) or **Free**
 (green) beside the add-on's name, and the newest add-on's card also says
 **New**. **Add-ons** in the sidebar says **New** too, for users who can
 install plugins. Both stay until a later release, whether or not you
-install the add-on. Nothing is fetched to decide: the newest add-on is
-named in Loggedin itself.
+install the add-on. A notice above every page of Loggedin's screen also
+announces the newest add-on, until you install it or click its ×.
+Dismissing it hides it for you only. Nothing is fetched to decide: the
+newest add-on is named in Loggedin itself.
 
 Since Loggedin 3.4.3 the page also lists the free add-ons on
 WordPress.org, such as Login History. Loggedin lists those itself, with
