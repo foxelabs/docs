@@ -18,6 +18,10 @@ history lives here.
 * A notice on Loggedin's screen announces Login History, the free add-on. Dismiss it, and it stays hidden for you.
 * A line on the [Sessions page](/loggedin/force-logout#seeing-who-is-signed-in) points to the free Login History add-on until it's installed.
 
+### Fixed
+
+* **Refresh list** on the Add-ons page shows that it's working: the icon turns, it says **Refreshing…** and the cards dim until the list is back.
+
 ### Developers
 
 * Notices in the [`notices` script var](/loggedin/developer-docs#loggedin-admin-script-vars) can set `dismissible`; new route [`POST /loggedin/v1/notices/{id}/dismiss`](/loggedin/developer-docs#post-loggedin-v1-notices-id-dismiss) remembers it per user.
