@@ -29,6 +29,12 @@ for roughly a day. **Refresh list**, at the top of the page, fetches it again at
 That's useful right after a purchase or when a new add-on has just been
 released.
 
+Since Loggedin 3.4.5, when an update brings a new add-on, **Add-ons** in
+the sidebar shows **New** until you open the page. It's shown to users who
+can install plugins, once per user, and not once that add-on is
+installed. Nothing is fetched to decide: the newest add-on is named in
+Loggedin itself.
+
 Since Loggedin 3.4.3 the page also lists the free add-ons on
 WordPress.org, such as Login History. Loggedin lists those itself, with
 no remote call, so they show even when the licensing backend can't be

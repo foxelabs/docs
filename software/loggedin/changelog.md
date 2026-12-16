@@ -9,6 +9,17 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
+## 3.4.5
+
+### New
+
+* **Add-ons** in the sidebar shows **New** when an update brings a new add-on, until you open the page. Shown once per user, to users who can install plugins. See [The Add-ons page](/loggedin/addons/#the-add-ons-page).
+* A line on the [Sessions page](/loggedin/force-logout#seeing-who-is-signed-in) points to the free Login History add-on until it's installed.
+
+### Developers
+
+* New route [`POST /loggedin/v1/addons/seen`](/loggedin/developer-docs#post-loggedin-v1-addons-seen), JS filter [`loggedin.sessions.login_history.cross_sell`](/loggedin/developer-docs#loggedin-sessions-login-history-cross-sell), and `newAddon` in [`loggedin_admin_script_vars`](/loggedin/developer-docs#loggedin-admin-script-vars). `activeAddons` now also lists installed WordPress.org add-ons.
+
 ## 3.4.4
 
 ### Fixed

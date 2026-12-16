@@ -40,7 +40,8 @@ FoxeLabs\Loggedin\
 ├── Admin\{Admin, Assets,          Menu, page, React bundle enqueue (admin only),
 │          ExemptAdminsNotice}     and the one-time administrator notice
 ├── Addons\{Addons, Catalog,       Freemius wiring, shaped catalogue for the React UI,
-│           OutdatedAddons}        and the "add-on needs an update" notice
+│           OutdatedAddons,        the "add-on needs an update" notice,
+│           NewAddon}              and the "New" badge on the Add-ons page
 ├── Rest\{Endpoint, SettingsEndpoint,
 │         SessionsEndpoint,
 │         AddonsEndpoint}          REST controllers under /loggedin/v1
@@ -173,6 +174,7 @@ helps; don't write it.
 | `loggedin_auto_logout_activity` | User meta | `{ verifier: unix_time }`: each device's last activity, for [auto logout](/loggedin/auto-logout). Since 3.4.0. |
 | `loggedin_auto_logout_changed` | Option (autoloaded) | Unix time an idle timeout last changed. A device with no activity yet counts from this or its login, whichever is later. Since 3.4.0. |
 | `loggedin_displaced` | User meta | `{ verifier: unix_time }`: sessions ended by a newer login, so that device can be told why. At most 20, kept for 14 days. Since 3.4.0. |
+| `loggedin_addons_seen` | User meta | Id of the newest add-on the user has seen on the Add-ons page. Clears the page's **New** badge. Since 3.4.5. |
 
 ## Actions
 
@@ -761,7 +763,10 @@ Default keys: `version`, `slug`, `name`, `page`, `restUrl`, `restNonce`,
 registered add-ons),
 `roles` (`{ slug: name }`), `autoLogout` (the largest allowed values) and
 `schema` (the resolved [`loggedin_settings_schema`](#loggedin-settings-schema)) and
-`notices`.
+`notices`. Since 3.4.5 `activeAddons` also holds the WordPress.org
+add-ons whose files are on the site, active or not, and `newAddon` is the
+name of the newest add-on while the current user hasn't opened the
+Add-ons page since it came out, or `''`.
 
 `notices` is a list the app draws with the kit's Notice above every page, so
 a message about Loggedin sits inside its screen rather than above it with
@@ -1583,6 +1588,15 @@ Return:
 | `null` | Hide the hint. |
 | A React node | Show your node instead. `window.loggedin.ui.AddonHint` matches the default. |
 
+### `loggedin.sessions.login_history.cross_sell`
+
+Since 3.4.5. Filters the second hint under **Sign out a user** on the
+[Sessions page](/loggedin/force-logout), which points to the free
+[Login History](/loggedin/addons/login-history) add-on. The hint is
+already hidden once Login History is installed. It takes and returns the
+same values as
+[`loggedin.settings.force_logout.cross_sell`](#loggedin-settings-force-logout-cross-sell).
+
 ## REST API
 
 Every Loggedin route lives under the `loggedin/v1` namespace. All routes
@@ -1754,6 +1768,12 @@ add-ons are in `items` either way.
 
 Force-refreshes the catalogue from the Freemius backend, bypassing the
 SDK's cache. Returns the same shape as `GET /loggedin/v1/addons`.
+
+#### `POST /loggedin/v1/addons/seen`
+
+Since 3.4.5. Records that the current user opened the Add-ons page, which
+clears the page's **New** badge for them until a release brings another
+add-on. Returns `{ "seen": true }`.
 
 #### `POST /loggedin/v1/addons/{id}/license`
 
