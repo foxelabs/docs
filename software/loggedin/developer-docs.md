@@ -38,12 +38,15 @@ FoxeLabs\Loggedin\
 ├── Modules\PasswordSignout\…      Ends other sessions on a password change
 ├── Modules\UserSessions\…         Users screen columns and actions; "Your sessions" on the profile
 ├── Admin\{Admin, Assets,          Menu, page, React bundle enqueue (admin only),
-│          ExemptAdminsNotice}     and the one-time administrator notice
+│          ExemptAdminsNotice,     the one-time administrator notice,
+│          Notices}                and which notices each user dismissed
 ├── Addons\{Addons, Catalog,       Freemius wiring, shaped catalogue for the React UI,
-│           OutdatedAddons}        and the "add-on needs an update" notice
+│           OutdatedAddons,        the "add-on needs an update" notice,
+│           NewAddon}              and the "New" badge and notice for the newest add-on
 ├── Rest\{Endpoint, SettingsEndpoint,
 │         SessionsEndpoint,
-│         AddonsEndpoint}          REST controllers under /loggedin/v1
+│         AddonsEndpoint,
+│         NoticesEndpoint}         REST controllers under /loggedin/v1
 ├── Cli\…                          WP-CLI commands (WP-CLI requests only)
 └── Uninstaller                    Removes Loggedin's data when the plugin is deleted
 ```
@@ -172,6 +175,7 @@ helps; don't write it.
 | `loggedin_last_login` | User meta | Unix time of the user's last login, written on `wp_login`. Shown in the **Last login** column on the Users screen. Since 3.4.0. |
 | `loggedin_auto_logout_activity` | User meta | `{ verifier: unix_time }`: each device's last activity, for [auto logout](/loggedin/auto-logout). Since 3.4.0. |
 | `loggedin_auto_logout_changed` | Option (autoloaded) | Unix time an idle timeout last changed. A device with no activity yet counts from this or its login, whichever is later. Since 3.4.0. |
+| `loggedin_dismissed_notices` | User meta | Ids of the [notices](#loggedin-admin-script-vars) the user dismissed on Loggedin's screen. At most 50. Since 3.4.5. |
 | `loggedin_displaced` | User meta | `{ verifier: unix_time }`: sessions ended by a newer login, so that device can be told why. At most 20, kept for 14 days. Since 3.4.0. |
 
 ## Actions
@@ -761,7 +765,10 @@ Default keys: `version`, `slug`, `name`, `page`, `restUrl`, `restNonce`,
 registered add-ons),
 `roles` (`{ slug: name }`), `autoLogout` (the largest allowed values) and
 `schema` (the resolved [`loggedin_settings_schema`](#loggedin-settings-schema)) and
-`notices`.
+`notices`. Since 3.4.5 `activeAddons` also holds the WordPress.org
+add-ons whose files are on the site, active or not, and `newAddon` is the
+name of the newest add-on when the current user can install plugins, or
+`''`. It puts **New** on the Add-ons sidebar item.
 
 `notices` is a list the app draws with the kit's Notice above every page, so
 a message about Loggedin sits inside its screen rather than above it with
@@ -770,6 +777,15 @@ WordPress's admin notices. Each entry has an `id`, a `tone` (`info`,
 `items` (a list of strings) and `actions` (links, each with `label`, `href`
 and an optional `primary` flag). An action reloads the page, so handle it on
 `admin_init` and redirect back.
+
+Since 3.4.5 an `info` or `success` notice can set `dismissible` to `true`.
+It then gets a Dismiss button, and once a user dismisses it, Loggedin
+drops it for that user (stored in `loggedin_dismissed_notices`, through
+[`POST /loggedin/v1/notices/{id}/dismiss`](#post-loggedin-v1-notices-id-dismiss)).
+Add the notice below priority 99, which is where dismissed ones are
+dropped, and use an id of lowercase letters, digits, `-` and `_`. To show
+a notice again after a change, give it a new id. Errors and warnings
+can't be dismissed: they stay until the problem is fixed.
 
 ```php
 add_filter( 'loggedin_admin_script_vars', function ( $vars ) {
@@ -1583,6 +1599,15 @@ Return:
 | `null` | Hide the hint. |
 | A React node | Show your node instead. `window.loggedin.ui.AddonHint` matches the default. |
 
+### `loggedin.sessions.login_history.cross_sell`
+
+Since 3.4.5. Filters the second hint under **Sign out a user** on the
+[Sessions page](/loggedin/force-logout), which points to the free
+[Login History](/loggedin/addons/login-history) add-on. The hint is
+already hidden once Login History is installed. It takes and returns the
+same values as
+[`loggedin.settings.force_logout.cross_sell`](#loggedin-settings-force-logout-cross-sell).
+
 ## REST API
 
 Every Loggedin route lives under the `loggedin/v1` namespace. All routes
@@ -1746,6 +1771,9 @@ Response shape:
 }
 ```
 
+Since 3.4.5 each row also has `is_new`: `true` for the newest add-on,
+whose card says **New**.
+
 `premium_loaded` (since 3.4.4) is `false` when the paid add-ons couldn't
 be fetched from Freemius and nothing was cached. The free WordPress.org
 add-ons are in `items` either way.
@@ -1787,6 +1815,14 @@ freshly-decorated catalogue row:
 ```
 
 On failure they return a `WP_Error` with `400`.
+
+### Notices
+
+#### `POST /loggedin/v1/notices/{id}/dismiss`
+
+Since 3.4.5. Hides a dismissible notice from the current user for good.
+`{id}` is the notice's id: lowercase letters, digits, `-` and `_`.
+Returns `{ "dismissed": true }`. Needs `manage_options`.
 
 ## Recipes
 

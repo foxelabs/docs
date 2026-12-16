@@ -29,6 +29,15 @@ for roughly a day. **Refresh list**, at the top of the page, fetches it again at
 That's useful right after a purchase or when a new add-on has just been
 released.
 
+Since Loggedin 3.4.5, each card says **Premium** (purple) or **Free**
+(green) beside the add-on's name, and the newest add-on's card also says
+**New**. **Add-ons** in the sidebar says **New** too, for users who can
+install plugins. Both stay until a later release, whether or not you
+install the add-on. A notice above every page of Loggedin's screen also
+announces the newest add-on, until you install it or click its ×.
+Dismissing it hides it for you only. Nothing is fetched to decide: the
+newest add-on is named in Loggedin itself.
+
 Since Loggedin 3.4.3 the page also lists the free add-ons on
 WordPress.org, such as Login History. Loggedin lists those itself, with
 no remote call, so they show even when the licensing backend can't be
@@ -38,7 +47,7 @@ one of these:
 
 | State | Button | Meaning |
 | --- | --- | --- |
-| **Free · not installed** | **Install** | Installs the add-on from WordPress.org. WordPress then offers **Activate Plugin**. |
+| **Not installed** | **Install** | Installs the add-on from WordPress.org. WordPress then offers **Activate Plugin**. |
 | **Installed · not active** | **Activate** | Activates the add-on. |
 | **Active** | **Open** | Opens the add-on's page on the Loggedin screen. |
 
@@ -123,7 +132,7 @@ state at the bottom, with a button next to it:
 | **Active** | — | A free add-on, installed and active on this site. |
 | **Active · licensed** | **Manage license** | A premium add-on, active, with a license activated. |
 | **Installed · no license** | **Activate license** | A premium add-on, active, but no license key has been activated. |
-| **Premium · not installed** / **Free · not installed** | **Get add-on** | The add-on isn't installed, or is installed but not active. The button opens its page. |
+| **Not installed** | **Get add-on** | The add-on isn't installed, or is installed but not active. The button opens its page. |
 
 For a card showing **Installed · no license**:
 

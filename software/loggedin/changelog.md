@@ -9,6 +9,24 @@ Full release history for **Loggedin**. The plugin's bundled
 `readme.txt` keeps only the latest couple of releases; the complete
 history lives here.
 
+## 3.4.5
+
+### New
+
+* A notice on Loggedin's screen announces Login History, the free add-on. Dismiss it, and it stays hidden for you.
+* **Add-ons** in the sidebar, and the newest add-on's card, say **New**. The sidebar badge shows to users who can install plugins. See [The Add-ons page](/loggedin/addons/#the-add-ons-page).
+* Each add-on card says **Premium** or **Free**, in purple or green.
+* A line on the [Sessions page](/loggedin/force-logout#seeing-who-is-signed-in) points to the free Login History add-on until it's installed.
+
+### Fixed
+
+* **Refresh list** on the Add-ons page shows that it's working: the icon turns, it says **Refreshing…** and the cards dim until the list is back.
+
+### Developers
+
+* Notices in the [`notices` script var](/loggedin/developer-docs#loggedin-admin-script-vars) can set `dismissible`; new route [`POST /loggedin/v1/notices/{id}/dismiss`](/loggedin/developer-docs#post-loggedin-v1-notices-id-dismiss) remembers it per user.
+* The [add-on list routes](/loggedin/developer-docs#get-loggedin-v1-addons) return `is_new` on each row. New JS filter [`loggedin.sessions.login_history.cross_sell`](/loggedin/developer-docs#loggedin-sessions-login-history-cross-sell), and `newAddon` in [`loggedin_admin_script_vars`](/loggedin/developer-docs#loggedin-admin-script-vars). `activeAddons` now also lists installed WordPress.org add-ons.
+
 ## 3.4.4
 
 ### Fixed

@@ -152,3 +152,8 @@ device of every signed-in user and end them one at a time, use the
 [Active Sessions](/loggedin/addons/active-sessions) add-on. Until it's
 active, a line on the **Sign out a user** card points to it: **Want to
 see who is signed in, or end one device at a time? Active Sessions**.
+
+For a record of past sign-ins, use the free
+[Login History](/loggedin/addons/login-history) add-on. Since 3.4.5 a
+second line on the same card points to it until it's installed: **Want a
+record of every sign-in and forced sign-out? Login History (free)**.
